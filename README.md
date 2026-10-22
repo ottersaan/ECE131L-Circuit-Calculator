@@ -1,3 +1,3 @@
-#ECE131L-Circuit-Calculator
-testing for ECE131L
-hi test
+ECE131L-Circuit-Calculator
+
+Group 12's Project
