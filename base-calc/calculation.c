@@ -1,4 +1,4 @@
-#include <calccirc.h>
+#include <stdio.h>
 
 float calcEquivalentResistance() {
     // Implementation for calculating equivalent resistance
