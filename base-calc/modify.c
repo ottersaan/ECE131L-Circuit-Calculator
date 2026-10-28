@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include "resistorstruct.h"
 
-void fillResistors(Resistors *R, int size) {
-    for (int i = 0; i < size; i++) {
+void fillResistors(Resistors *R, int usrSize) {
+    for (int i = 0; i < usrSize; i++) {
         R[i].ID = i + 1;
         do {
         printf("\nEnter Resistance of Resistor %d in ohms: ", R[i].ID);

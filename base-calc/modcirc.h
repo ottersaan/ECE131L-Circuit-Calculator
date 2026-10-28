@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include "resistorstruct.h"
 
-void fillResistors(Resistors *R, int size);
+void fillResistors(Resistors *R, int usrSize);
 void editResistors();
 void deleteResistors();
 void displayResistors();

@@ -5,8 +5,33 @@
 #include "resistorstruct.h"
 
 int main() {
+    printf("Welcome to Group 12's Circuit Calculator!\n");
+    
+    int menuChoice, usrSize;
 
-    printf("hello");
+    float usrVolt;
+
+    bool isSeries;
+
+    do {
+    printf("Would you like to:\n1. Create New Circuit\n2. Load Existing Circuit\n");
+    scanf("%d", &menuChoice);
+    } while (menuChoice < 1 || menuChoice > 2);
+
+    switch (menuChoice) {
+        case 1:
+        usrSize = circSize();
+        usrVolt = circVolt();
+        isSeries = circType();
+
+        Resistors *Resistor = malloc(usrSize * sizeof(Resistors));
+
+        fillResistors(Resistor, usrSize);
+        break;
+
+        default:
+        break;
+    }
 
     return(0);
 }
