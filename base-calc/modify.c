@@ -4,7 +4,13 @@
 void fillResistors(Resistors *R, int size) {
     for (int i = 0; i < size; i++) {
         R[i].ID = i + 1;
-        printf("Enter Resistance of Resistor %d", R[i].ID);
+        do {
+        printf("\nEnter Resistance of Resistor %d in ohms: ", R[i].ID);
+        scanf("%f", &R[i].ohms);
+        if (R[i].ohms <= 0) {
+            printf("\nInvalid resistance. Please enter a positive number.\n");
+        }
+        } while (R[i].ohms <= 0);
     }
 }
 
