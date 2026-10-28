@@ -1,6 +1,7 @@
 #include "modcirc.h"
 #include "calccirc.h"
 #include "datacirc.h"
+#include "setcirc.h"
 
 int main() {
 
