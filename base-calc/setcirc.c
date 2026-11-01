@@ -7,7 +7,7 @@ int circSize() {
     do {
         printf("\nEnter # of Resistors: ");
         scanf("%d", &usrSize);    
-    } while (usrSize < 0);
+    } while (usrSize < 1);
     return(usrSize);
 }
 
@@ -23,10 +23,10 @@ bool circType() {
 }
 
 float circVolt() {
-    int usrVolt;
+    float usrVolt;
     do {
         printf("\nEnter Source Voltage: ");
-        scanf("%d", &usrVolt);    
-    } while (usrVolt < 0);
+        scanf("%f", &usrVolt);    
+    } while (usrVolt < 0.000001);
     return(usrVolt);
 }

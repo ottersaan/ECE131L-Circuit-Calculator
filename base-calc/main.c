@@ -8,8 +8,9 @@ int main() {
     printf("Welcome to Group 12's Circuit Calculator!\n");
     
     int menuChoice, usrSize;
+    Resistors *Resistor = NULL;
 
-    float usrVolt;
+    float usrVolt, EqRes, Current;
 
     bool isSeries;
 
@@ -19,7 +20,7 @@ int main() {
     } while (menuChoice < 1 || menuChoice > 2);
 
     switch (menuChoice) {
-        case 1:
+        case 1: //case for adding new data
         usrSize = circSize();
         usrVolt = circVolt();
         isSeries = circType();
@@ -32,10 +33,26 @@ int main() {
         }
 
         fillResistors(Resistor, usrSize);
+        printf("\nData Entered Sucessfully.");
         break;
 
-        default:
+        default: //case for load data
         break;
+    }
+
+    do {
+    printf("\nWould you like to:\n1. Calculate Circuit Data\n2. Edit your circuit\n3. Delete resistors\n");
+    scanf("%d", &menuChoice);
+    } while (menuChoice < 1 || menuChoice > 3);
+
+    switch (menuChoice) {
+        case 1:
+        EqRes = calcEquivalentResistance(Resistor, usrSize, isSeries);
+        if (isSeries == true) {
+            Current = calcCurrentSeries();
+        } else Current = calcCurrentParallel();
+        break;
+
     }
 
     return(0);
