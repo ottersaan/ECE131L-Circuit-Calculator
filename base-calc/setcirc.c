@@ -12,13 +12,16 @@ int circSize() {
 }
 
 bool circType() {
-    bool usrType;
+    int usrType;
     do {
         printf("\nEnter Circuit type.\n1. Series\n2. Parallel\n");
-        scanf("%d", usrType);    
-    } while (usrType < 0 || usrType > 1);
-    return(usrType);
+        scanf("%d", &usrType);    
+    } while (usrType < 1 || usrType > 2);
+    if (usrType == 1) {
+        return(true);
+    } else return(false);
 }
+
 float circVolt() {
     int usrVolt;
     do {
