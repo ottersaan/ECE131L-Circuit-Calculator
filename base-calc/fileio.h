@@ -5,7 +5,8 @@
 #include <stdlib.h>
 #include "resistorstruct.h"
 
-void saveData();
-void loadData();
+void saveCircuit();
+void loadCircuit();
+void outputData();
 
 #endif
