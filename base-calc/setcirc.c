@@ -5,9 +5,9 @@
 int circSize() {
     int usrSize;
     do {
-        printf("\nEnter # of Resistors: ");
+        printf("\nEnter # of Resistors between 1 and 100: ");
         scanf("%d", &usrSize);    
-    } while (usrSize < 1);
+    } while (usrSize < 1 || usrSize > 100);
     return(usrSize);
 }
 
