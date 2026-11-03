@@ -25,7 +25,7 @@ int main() {
         usrVolt = circVolt();
         isSeries = circType();
 
-        Resistors *Resistor = calloc(usrSize, sizeof(Resistors));
+        Resistor = calloc(usrSize, sizeof(Resistors));
 
         if(Resistor == NULL) {
             printf("\nMemory Allocation Error.");
