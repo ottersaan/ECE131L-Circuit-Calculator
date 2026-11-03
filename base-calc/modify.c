@@ -15,14 +15,14 @@ void fillResistors(Resistors *R, int usrSize) {
     }
 }
 
-void editResistors() {
+void editResistors(Resistors *R, int usrSize) {
     // Implementation for editing resistors
 }
 
-void deleteResistors() {
+void deleteResistors(Resistors *R, int usrSize) {
     // Implementation for deleting resistors
 }
 
-void displayResistors() {
+void displayResistors(Resistors *R, int usrSize) {
     // Implementation for displaying resistors
 }
