@@ -6,7 +6,7 @@
 #include "resistorstruct.h"
 
 float calcEquivalentResistance(Resistors* Resistors, int usrSize, bool isSeries);
-float calcCurrentSeries();
-float calcCurrentParallel();
+float calcCurrentSeries(float voltage, float totalResistance);
+float calcCurrentParallel(float voltage, float totalResistance, Resistors* Resistors, int usrSize); 
 
 #endif

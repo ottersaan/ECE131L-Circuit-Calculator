@@ -48,9 +48,14 @@ int main() {
     switch (menuChoice) {
         case 1:
         EqRes = calcEquivalentResistance(Resistor, usrSize, isSeries);
+        printf("\nThe Equivalent Resistance of the circuit is: %.2f Ohms\n", EqRes);
         if (isSeries == true) {
-            Current = calcCurrentSeries();
-        } else Current = calcCurrentParallel();
+            Current = calcCurrentSeries(usrVolt, EqRes);
+            printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
+        } else {
+            Current = calcCurrentParallel(usrVolt, EqRes, Resistor, usrSize); //There is a printf in this function that outputs the current for each branch, so we don't need to print it here.
+            printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
+        }
         break;
 
     }
