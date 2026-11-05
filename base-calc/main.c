@@ -52,7 +52,7 @@ int main() {
             printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
         }
         break;
-
+        
     }
 
     return(0);

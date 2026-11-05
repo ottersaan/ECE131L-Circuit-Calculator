@@ -14,14 +14,18 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
         *R = temp;//Sets R in main to new memory location of the array of resistors.
     }
     float value;//Local variable to hold the resistor value input by the user.
+    int currentresistor = *count;
+    currentresistor = currentresistor - *count + 1; //tmp variable to retain value of count whilst keeping accurate position in circuit
+    for (int i = 0; i < *count; i++) {
     do {
-        printf("Enter resistor value in ohms: ");
+        printf("Resistor #%d: Enter resistor value in ohms: ", currentresistor);
         scanf("%f", &value);
     } while(value <= 0);//Validates that the resistor value is greater than 0.
     
-    (*R)[*count].ID = *count + 1; //Assign ID based on the position in the array
-    (*R)[*count].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
-    (*count)++;
+    (*R)[currentresistor].ID = currentresistor; //Assign ID based on the position in the array
+    (*R)[currentresistor].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
+    (currentresistor)++;
+    }
 }
 
 void editResistors(Resistors *R, int* count) {
