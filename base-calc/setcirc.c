@@ -17,7 +17,7 @@ int circSize() {
 bool circType() {
     int usrType;
     do {
-        printf("\nEnter Circuit type.\n1. Series\n2. Parallel\n");
+        printf("Enter Circuit type.\n1. Series\n2. Parallel\n");
         scanf("%d", &usrType);    
     } while (usrType < 1 || usrType > 2);
     if (usrType == 1) {
@@ -28,7 +28,7 @@ bool circType() {
 float circVolt() {
     float usrVolt;
     do {
-        printf("\nEnter Source Voltage: ");
+        printf("Enter Source Voltage: ");
         scanf("%f", &usrVolt);    
     } while (usrVolt < 0.000001);
     return(usrVolt);
