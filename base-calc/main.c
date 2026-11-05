@@ -38,7 +38,7 @@ int main() {
     }
     //initial circuit data set
 
-    do {
+    while (1) {
         do {
         printf("\nWould you like to:\n1. Calculate Circuit Data\n2. Edit your circuit\n3. Delete resistors\n");
         scanf("%d", &menuChoice);
@@ -52,9 +52,11 @@ int main() {
             if (isSeries == true) {
                 Current = calcCurrentSeries(usrVolt, EqRes);
                 printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
+                VoltagedropSeries(usrVolt, EqRes, Resistor, count);
             } else {
                 Current = calcCurrentParallel(usrVolt, EqRes, Resistor, count); //There is a printf in this function that outputs the current for each branch, so we don't need to print it here.
                 printf("\nThe Total current in the circuit is: %.2f Amps\n", Current); 
+                VoltagedropParallel(usrVolt, Resistor, count);
             }
             break;
 
@@ -74,7 +76,10 @@ int main() {
         do {
         printf("\nWould you like to make changes/calculate circuit data again? (1 for yes, 0 for no): ");
         scanf(" %d", &again);
-    } while (again == 1); //Validation does not work, will fix later, but it works for now. It will only allow the user to enter 1 to continue, but any other number will exit the program.
-    } while (again == 1);
+        } while (again < 0 || again > 1);
+        if (again == 0) {
+            break;
+        }
+    }
     return(0);
 }
