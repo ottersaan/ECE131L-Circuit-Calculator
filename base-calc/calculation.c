@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include "resistorstruct.h"
 
+
 float calcEquivalentResistance(Resistors* Resistor, int count, bool isSeries) {
     // Implementation for calculating equivalent resistance
     float totalresistance = 0.0f;
@@ -33,6 +34,9 @@ float calcCurrentParallel(float voltage, float totalResistance, Resistors* Resis
     for (int i = 0; i < count; i++) {
         float branchCurrent = voltage / Resistor[i].ohms; // Calculate the current for each branch
         printf("\nThe current for branch %d is: %.2f Amps", Resistor[i].ID, branchCurrent); // Print the current for each branch
+
     }
         return currenttotal;
 }
+
+
