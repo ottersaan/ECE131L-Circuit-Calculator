@@ -6,8 +6,8 @@
 #include "resistorstruct.h"
 
 void fillResistors(Resistors** R, int* count, int* capacity);
-void editResistors(Resistors* R, int count);
-void deleteResistors(Resistors* R, int count);
-void displayResistors(Resistors* R, int count);
+void editResistors(Resistors* R, int* count);
+void deleteResistors(Resistors* R, int* count);
+void displayResistors(Resistors* R, int* count);
 
 #endif
