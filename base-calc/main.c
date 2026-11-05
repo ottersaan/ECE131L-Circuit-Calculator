@@ -54,7 +54,7 @@ int main() {
                 printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
             } else {
                 Current = calcCurrentParallel(usrVolt, EqRes, Resistor, count); //There is a printf in this function that outputs the current for each branch, so we don't need to print it here.
-                printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
+                printf("\nThe Total current in the circuit is: %.2f Amps\n", Current); 
             }
             break;
 
@@ -71,9 +71,10 @@ int main() {
             displayResistors(Resistor, &count);
             break;
         }    
-    do {
-    printf("\nWould you like to make changes/calculate circuit data again? (1 for yes, 0 for no): ");
-    scanf(" %d", &again);
+        do {
+        printf("\nWould you like to make changes/calculate circuit data again? (1 for yes, 0 for no): ");
+        scanf(" %d", &again);
+    } while (again == 1); //Validation does not work, will fix later, but it works for now. It will only allow the user to enter 1 to continue, but any other number will exit the program.
     } while (again == 1);
     return(0);
 }
