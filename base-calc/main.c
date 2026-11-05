@@ -7,10 +7,12 @@
 int main() {
     printf("Welcome to Group 12's Circuit Calculator!\n");
     
-    int menuChoice, usrSize;
+    int menuChoice, count = 0, capacity = 0;
     Resistors *Resistor = NULL;
 
     float usrVolt, EqRes, Current;
+    
+
 
     bool isSeries;
 
@@ -21,18 +23,11 @@ int main() {
 
     switch (menuChoice) {
         case 1: //case for adding new data
-        usrSize = circSize();
+        count = circSize();
         usrVolt = circVolt();
         isSeries = circType();
 
-        Resistor = calloc(usrSize, sizeof(Resistors));
-
-        if(Resistor == NULL) {
-            printf("\nMemory Allocation Error.");
-            return(1);
-        }
-
-        fillResistors(Resistor, usrSize);
+        fillResistors(&Resistor, &count, &capacity);
         printf("\nData Entered Sucessfully.");
         break;
 
@@ -47,13 +42,13 @@ int main() {
 
     switch (menuChoice) {
         case 1:
-        EqRes = calcEquivalentResistance(Resistor, usrSize, isSeries);
+        EqRes = calcEquivalentResistance(Resistor, count, isSeries);
         printf("\nThe Equivalent Resistance of the circuit is: %.2f Ohms\n", EqRes);
         if (isSeries == true) {
             Current = calcCurrentSeries(usrVolt, EqRes);
             printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
         } else {
-            Current = calcCurrentParallel(usrVolt, EqRes, Resistor, usrSize); //There is a printf in this function that outputs the current for each branch, so we don't need to print it here.
+            Current = calcCurrentParallel(usrVolt, EqRes, Resistor, count); //There is a printf in this function that outputs the current for each branch, so we don't need to print it here.
             printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
         }
         break;

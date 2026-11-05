@@ -3,12 +3,15 @@
 #include "resistorstruct.h"
 
 int circSize() {
-    int usrSize;
+    int size;
     do {
-        printf("\nEnter # of Resistors between 1 and 100: ");
-        scanf("%d", &usrSize);    
-    } while (usrSize < 1 || usrSize > 100);
-    return(usrSize);
+        printf("Enter # of Resistors between 1 and 100: ");
+        scanf("%d", &size);
+        if(size < 1 || size > 100) {
+            printf("Invalid input.\n");
+        }
+    } while (size < 1 || size > 100);
+    return(size);
 }
 
 bool circType() {
