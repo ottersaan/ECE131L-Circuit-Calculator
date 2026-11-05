@@ -8,7 +8,7 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
         Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));//Reisizs the array of resistors to the new size.
         if(temp == NULL) {
             printf("Memory allocation failed!\n");
-            return;
+            exit(EXIT_FAILURE);
         }
         *capacity = new_capacity; // Update the capacity to the new size
         *R = temp;//Sets R in main to new memory location of the array of resistors.
