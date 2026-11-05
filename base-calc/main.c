@@ -28,7 +28,8 @@ int main() {
         isSeries = circType();
 
         fillResistors(&Resistor, &count, &capacity);
-        printf("\nData Entered Sucessfully.");
+        printf("\nData Entered Sucessfully.\nYour Cicuit: ");
+        displayResistors(Resistor, &count);
         break;
 
         default: //case for load data
@@ -52,7 +53,19 @@ int main() {
             printf("\nThe Total current in the circuit is: %.2f Amps\n", Current);
         }
         break;
+
+        case 2:
+        editResistors(Resistor, &count);
+        printf("\nYour new circuit: ");
+        displayResistors(Resistor, &count);
         
+        break;
+
+        case 3:
+        deleteResistors(Resistor, &count);
+        printf("\nYour new circuit: ");
+        displayResistors(Resistor, &count);
+        break;
     }
 
     return(0);

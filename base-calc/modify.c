@@ -22,8 +22,8 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
         scanf("%f", &value);
     } while(value <= 0);//Validates that the resistor value is greater than 0.
     
-    (*R)[currentresistor].ID = currentresistor; //Assign ID based on the position in the array
-    (*R)[currentresistor].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
+    (*R)[currentresistor - 1].ID = currentresistor; //Assign ID based on the position in the array
+    (*R)[currentresistor - 1].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
     (currentresistor)++;
     }
 }
@@ -55,6 +55,10 @@ void deleteResistors(Resistors *R, int* count) {
     // Implementation for deleting resistors
     if(*count == 0) {//If a user tries to delete a resistor when there are no resistors it will inform the user and return to the main menu.
         printf("No resistors to delete.\n");
+        return;
+    }
+    if(*count == 1) {
+        printf("Cannot delete your only resistor!\n");
         return;
     }
     printf("\nEnter the ID of the resistor you want to delete (1 to %d): ", *count);// Prompt user for the ID of the resistor to delete
