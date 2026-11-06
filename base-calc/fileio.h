@@ -6,7 +6,9 @@
 #include "resistorstruct.h"
 
 void saveCircuit();
-void loadCircuit();
-void outputData();
+void loadCircuit(Resistors **R, int *count, int *capacity);
+void saveCircData();
+void clearIOBuffer();
+void failureMenu();
 
 #endif

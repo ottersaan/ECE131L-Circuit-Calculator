@@ -19,9 +19,9 @@ int main() {
     do {
         printf("Would you like to:\n1. Create New Circuit\n2. Load Existing Circuit\n");
         scanf("%d", &menuChoice);
+        clearIOBuffer();
     } while (menuChoice < 1 || menuChoice > 2);
     
-
     switch (menuChoice) {
         case 1: //case for adding new data
         count = circSize();
@@ -33,7 +33,12 @@ int main() {
         displayResistors(Resistor, &count);
         break;
 
-        default: //case for load data
+        case 2:
+        loadCircuit(&Resistor, &count, &capacity);
+        usrVolt = circVolt();
+        isSeries = circType();
+        printf("\nYour loaded circuit:");
+        displayResistors(Resistor, &count);
         break;
     }
     //initial circuit data set
@@ -78,6 +83,7 @@ int main() {
         scanf(" %d", &again);
         } while (again < 0 || again > 1);
         if (again == 0) {
+            printf("Have a good day :)");
             break;
         }
     }

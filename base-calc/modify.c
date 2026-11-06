@@ -20,7 +20,7 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
     do {
         printf("Resistor #%d: Enter resistor value in ohms: ", currentresistor);
         scanf("%f", &value);
-    } while(value <= 0);//Validates that the resistor value is greater than 0.
+    } while(value < 0);//Validates that the resistor value is greater than 0.
     
     (*R)[currentresistor - 1].ID = currentresistor; //Assign ID based on the position in the array
     (*R)[currentresistor - 1].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
