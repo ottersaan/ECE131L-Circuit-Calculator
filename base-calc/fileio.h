@@ -5,10 +5,11 @@
 #include <stdlib.h>
 #include "resistorstruct.h"
 
-void saveCircuit();
+void saveCircuit(Resistors *R, int count);
 void loadCircuit(Resistors **R, int *count, int *capacity);
 void saveCircData();
 void clearIOBuffer();
 void failureMenu();
+void removeNL(char usrFilename[]);
 
 #endif

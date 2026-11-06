@@ -4,9 +4,13 @@
 #include "resistorstruct.h"
 #define MAX_SIZE 500
 
-void saveCircuit() {
-    // Implementation for saving created circuit
-}
+void clearIOBuffer() {
+    int c;
+    c = getchar();
+    while (c != '\n' && c != EOF) {
+        c = getchar();
+    }
+} //helper function to clear stdin input stream to avoid interference from previous scanf and fgets.
 
 void removeNL(char usrFilename[]) {
     int i = 0;
@@ -15,16 +19,8 @@ void removeNL(char usrFilename[]) {
             usrFilename[i] = '\0';
         }
         i++;
-    }
-}
-
-void clearIOBuffer() {
-    int c;
-    c = getchar();
-    while (c != '\n' && c != EOF) {
-        c = getchar();
-    }
-}
+    } 
+}//helper function to remove newline from user inputted file.
 
 void failureMenu() {
     int usrChoice = 0;
@@ -39,25 +35,52 @@ void failureMenu() {
     }
 }
 
+void usrFilePrompt(char usrFilename[]) {
+    char txt[] = ".txt"; //string for .txt file extension to append to user input
+    fgets(usrFilename, MAX_SIZE - 4, stdin); //user prompt for file name
+    
+    removeNL(usrFilename); //removes newline from user input
+    strcat(usrFilename, txt); //adds .txt to end of user input
+}
+
+void saveCircuit(Resistors *R, int count) {
+    char usrFilename[MAX_SIZE]; //char array for user filename
+    FILE *usrFileOpened; //declaration of pointer to address of user file
+
+    printf("Input filename to save resistance values at. Do not include .txt extension.\nCAUTION: WILL OVERWRITE CONTENTS IF FILE EXISTS: \n");
+    usrFilePrompt(usrFilename);
+
+    usrFileOpened = fopen(usrFilename, "w");
+
+    if (usrFileOpened == NULL) {
+        printf("\nError creating file.\n");
+        return;
+    } else {
+        printf("\nFile created sucessfully.");
+    }
+
+    for (int i = 0; i < count; i++) {
+        fprintf(usrFileOpened, "%g\n", R[i].ohms);
+    }
+    fclose(usrFileOpened);
+    printf("\nFile written sucessfully.");
+}
+
 void loadCircuit(Resistors **R, int *count, int *capacity) {
-    char usrFilename[MAX_SIZE];
-    FILE *usrFileOpened;
-    bool isLoaded = false;
-    char txt[] = ".txt";
+    char usrFilename[MAX_SIZE]; //char array for user filename
+    FILE *usrFileOpened; //declaration of pointer to address of user file
+    bool isLoaded = false; //file status indicator for menu loop scheme 
 
     do {
-        printf("\nEnter filename of .txt file. Do not include file extension: \n");
-        fgets(usrFilename, MAX_SIZE, stdin);
-    
-        removeNL(usrFilename);
-        strcat(usrFilename, txt);
+        printf("Enter file to import. Do not include .txt extension.\n");
+        usrFilePrompt(usrFilename);
 
         printf("\nAttempting to open file...");
-        usrFileOpened = fopen(usrFilename, "r");
+        usrFileOpened = fopen(usrFilename, "r"); //set address of opened user file to pointer.
     
         if (usrFileOpened == NULL) {
             printf("\nFile does not exist or is not in current directory.");
-            failureMenu();
+            failureMenu(); //check if file was properly opened. Will be NULL if file is not found. Prompts user to quit or retry.
         } else {
             printf("\nFile opened sucessfully! Reading file...");
 
@@ -66,19 +89,19 @@ void loadCircuit(Resistors **R, int *count, int *capacity) {
             float value;
 
             while ((result = fscanf(usrFileOpened, "%f", &value)) == 1 && value > 0) {
-                if(*count >= *capacity) { //Sees if the # of resistors is larger than the memory allocated for the array of resistors. If it is, it reallocates memory to double the size of the array.
-                    int new_capacity = (*capacity==0) ? 2 : *capacity * 2; // Double the size or set to 2 if it was 0
-                    Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));//Reisizs the array of resistors to the new size.
+                if(*count >= *capacity) { 
+                    int new_capacity = (*capacity==0) ? 2 : *capacity * 2; 
+                    Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));
                     if(temp == NULL) {
                         printf("Memory allocation failed!\n");
                         exit(EXIT_FAILURE);
                     }
-                    *capacity = new_capacity; // Update the capacity to the new size
-                    *R = temp;//Sets R in main to new memory location of the array of resistors.
+                    *capacity = new_capacity;
+                    *R = temp;
                 }
                 (*R)[*count].ohms = value;
                 (*R)[*count].ID = *count + 1;
-                (*count)++;
+                (*count)++; //similar algorithm from fillResistors in modify.c but adapted for reading from file.
             }
 
             if (result == EOF && *count > 0) {
@@ -87,7 +110,7 @@ void loadCircuit(Resistors **R, int *count, int *capacity) {
             } else if (result == EOF && *count == 0) {
                 printf("\nFile empty.");
             } else if (result == 0) {
-                printf("\nFile format error on line %d", *count + 1);
+                printf("\nFile format error on line %d. Refer to README for proper formatting guidelines.", *count + 1);
             } else if (result == 1 && value <= 0) {
                 printf("\nFile contains negative or zero resistances on line %d", *count + 1);
             }

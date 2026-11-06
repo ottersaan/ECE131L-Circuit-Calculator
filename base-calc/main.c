@@ -79,12 +79,21 @@ int main() {
             break;
         }    
         do {
-        printf("\nWould you like to make changes/calculate circuit data again? (1 for yes, 0 for no): ");
+        printf("\nWould you like to:\n1.Calculate/Edit Again\n2.Import Data/Exit:\n");
         scanf(" %d", &again);
-        } while (again < 0 || again > 1);
-        if (again == 0) {
-            printf("Have a good day :)");
-            break;
+        } while (again < 1 || again > 2);
+        if (again == 2) {
+            printf("Would you like to:\n1. Save Resistance Values\n2. Save Circuit Data Summary\n3. Exit\n");
+            scanf("%d", &menuChoice);
+            switch (menuChoice) {
+                case 1:
+                saveCircuit(Resistor, count);
+                printf("Thank you for using our circuit calculator. Have a good day :)");
+                break;
+
+                case 2:
+                
+            }
         }
     }
     return(0);
