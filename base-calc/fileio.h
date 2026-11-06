@@ -1,3 +1,4 @@
+//Custom header file for file I/O. contains prototypes for functions written in fileio.c
 #ifndef FILEIO_H
 #define FILEIO_H
 

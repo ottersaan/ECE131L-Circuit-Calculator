@@ -1,3 +1,4 @@
+//Custom header file for circuit calculation functions. contains prototypes for functions written in calculation.c
 #ifndef CALCCIRC_H
 #define CALCCIRC_H
 

@@ -1,3 +1,4 @@
+//Functions to calculate circuit data. Prototyped in header files.
 #include <stdio.h>
 #include <stdbool.h>
 #include "resistorstruct.h"

@@ -1,3 +1,4 @@
+//header file to define structure for every file downstream.
 #ifndef RESISTORSTRUCT_H
 #define RESISTORSTRUCT_H
 

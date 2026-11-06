@@ -1,3 +1,4 @@
+//Functions to modify circuit resistance values. Prototyped in header files.
 #include <stdio.h>
 #include "resistorstruct.h"
 

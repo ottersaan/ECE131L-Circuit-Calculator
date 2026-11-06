@@ -1,3 +1,4 @@
+//Functions to import/export circuit data. Prototyped in header files.
 #include <stdio.h>
 #include <string.h>
 #include <stdbool.h>
@@ -33,7 +34,7 @@ void failureMenu() {
     if (usrChoice == 2) {
         exit(EXIT_FAILURE);
     }
-}
+} //function to prompt user to retry or quit after encountering failure.
 
 void usrFilePrompt(char usrFilename[]) {
     char txt[] = ".txt"; //string for .txt file extension to append to user input
@@ -48,21 +49,21 @@ void saveCircuit(Resistors *R, int count) {
     FILE *usrFileOpened; //declaration of pointer to address of user file
 
     printf("Input filename to save resistance values at. Do not include .txt extension.\nCAUTION: WILL OVERWRITE CONTENTS IF FILE EXISTS: \n> ");
-    usrFilePrompt(usrFilename);
+    usrFilePrompt(usrFilename); //prompt user for filename.
 
-    usrFileOpened = fopen(usrFilename, "w");
+    usrFileOpened = fopen(usrFilename, "w"); //open file for write access.
 
     if (usrFileOpened == NULL) {
         printf("\nError creating file.\n");
-        return;
+        return; //reject if file not created
     } else {
         printf("\nFile created sucessfully.");
     }
 
     for (int i = 0; i < count; i++) {
         fprintf(usrFileOpened, "%g\n", R[i].ohms);
-    }
-    fclose(usrFileOpened);
+    } //print ohms at file in proper format
+    fclose(usrFileOpened); //close file
     printf("\nFile written sucessfully.\n");
 }
 
@@ -73,7 +74,7 @@ void loadCircuit(Resistors **R, int *count, int *capacity) {
 
     do {
         printf("Enter file to import. Do not include .txt extension.\n");
-        usrFilePrompt(usrFilename);
+        usrFilePrompt(usrFilename); //prompt user to input filename to import.
 
         printf("\nAttempting to open file...");
         usrFileOpened = fopen(usrFilename, "r"); //set address of opened user file to pointer.
@@ -105,18 +106,18 @@ void loadCircuit(Resistors **R, int *count, int *capacity) {
             }
 
             if (result == EOF && *count > 0) {
-                printf("\nFile read sucessfully!\n");
+                printf("\nFile read sucessfully!\n"); //sucessful load.
                 isLoaded = true;
             } else if (result == EOF && *count == 0) {
-                printf("\nFile empty.");
+                printf("\nFile empty."); //file empty.
             } else if (result == 0) {
-                printf("\nFile format error on line %d. Refer to README for proper formatting guidelines.", *count + 1);
+                printf("\nFile format error on line %d. Refer to README for proper formatting guidelines.", *count + 1); //improper format/giberish
             } else if (result == 1 && value <= 0) {
-                printf("\nFile contains negative or zero resistances on line %d", *count + 1);
+                printf("\nFile contains negative or zero resistances on line %d", *count + 1); //improper resistance values
             }
             fclose(usrFileOpened);
             if (isLoaded == false) {
-                failureMenu();
+                failureMenu(); //reprompt user to try again if they encounter a failure.
             }
         }
     } while (isLoaded == false);
@@ -127,13 +128,13 @@ void saveCircData(Resistors *R, int count, float EqRes, float current, float usr
     FILE *usrFileOpened; //declaration of pointer to address of user file
 
     printf("Input filename to save circuit data at. Do not include .txt extension.\nCAUTION: WILL OVERWRITE CONTENTS IF FILE EXISTS: \n> ");
-    usrFilePrompt(usrFilename);
+    usrFilePrompt(usrFilename); //prompt user to input filename for export
 
-    usrFileOpened = fopen(usrFilename, "w");
+    usrFileOpened = fopen(usrFilename, "w"); //open file for write
 
     if (usrFileOpened == NULL) {
         printf("\nError creating file.\n");
-        return;
+        return; //reject if not created
     } else {
         printf("\nFile created sucessfully.\n");
     }
@@ -146,7 +147,7 @@ void saveCircData(Resistors *R, int count, float EqRes, float current, float usr
         fprintf(usrFileOpened, "Voltage Drop: %g\n", R[i].voltDrop);
         fprintf(usrFileOpened, "Current At Resistor: %g", R[i].current);
         fprintf(usrFileOpened, "\n\n");
-    }
-    fclose(usrFileOpened);
+    } //print all data in readible format
+    fclose(usrFileOpened); //close file
     printf("\nFile written sucessfully.\n");
 }

@@ -1,3 +1,4 @@
+//Custom header file for base circuit info functions. contains prototypes for functions written in setcirc.c
 #ifndef SETCIRC_H
 #define SETCIRC_H
 

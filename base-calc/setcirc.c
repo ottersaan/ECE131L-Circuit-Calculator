@@ -1,3 +1,4 @@
+//Functions to set base circuit info. Prototyped in header files.
 #include <stdio.h>
 #include <stdbool.h>
 #include "resistorstruct.h"
@@ -12,7 +13,7 @@ int circSize() {
         }
     } while (size < 1 || size > 100);
     return(size);
-}
+} //function to prompt user for circuit size. Verifies input.
 
 bool circType() {
     int usrType;
@@ -23,7 +24,7 @@ bool circType() {
     if (usrType == 1) {
         return(true);
     } else return(false);
-}
+} //function to prompt user for circuit type. Verifies input and converts to bool.
 
 float circVolt() {
     float usrVolt;
@@ -32,4 +33,4 @@ float circVolt() {
         scanf("%f", &usrVolt);    
     } while (usrVolt < 0.000001);
     return(usrVolt);
-}
+} //function to prompt user for circuit voltage. Verifies input.

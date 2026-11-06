@@ -1,3 +1,4 @@
+//Custom header file for circuit modification functions. contains prototypes for functions written in modify.c
 #ifndef MODCIRC_H
 #define MODCIRC_H
 
