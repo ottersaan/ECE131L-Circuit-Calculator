@@ -2,9 +2,11 @@
 #include "resistorstruct.h"
 
 void fillResistors(Resistors **R, int* count, int* capacity) {
+    int currentresistor = *count;
+    currentresistor = currentresistor - *count + 1; //tmp variable to retain value of count whilst keeping accurate position in circuit
     printf("\n");
     if(*count >= *capacity) { //Sees if the # of resistors is larger than the memory allocated for the array of resistors. If it is, it reallocates memory to double the size of the array.
-        int new_capacity = (*capacity==0) ? 2 : *capacity * 2; // Double the size or set to 2 if it was 0
+        int new_capacity = (*capacity==0) ? 5 : *capacity * 5; // Double the size or set to 2 if it was 0
         Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));//Reisizs the array of resistors to the new size.
         if(temp == NULL) {
             printf("Memory allocation failed!\n");
@@ -14,13 +16,11 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
         *R = temp;//Sets R in main to new memory location of the array of resistors.
     }
     float value;//Local variable to hold the resistor value input by the user.
-    int currentresistor = *count;
-    currentresistor = currentresistor - *count + 1; //tmp variable to retain value of count whilst keeping accurate position in circuit
     for (int i = 0; i < *count; i++) {
     do {
         printf("Resistor #%d: Enter resistor value in ohms: ", currentresistor);
         scanf("%f", &value);
-    } while(value < 0);//Validates that the resistor value is greater than 0.
+    } while(value <= 0);//Validates that the resistor value is greater than 0.
     
     (*R)[currentresistor - 1].ID = currentresistor; //Assign ID based on the position in the array
     (*R)[currentresistor - 1].ohms = value;//Stores value in the ohms field of the resistor struct by using the count variable to access the correct index
@@ -82,8 +82,7 @@ void deleteResistors(Resistors *R, int* count) {
 
 void displayResistors(Resistors *R, int *count) {
     // Implementation for displaying resistors
-    printf("\nResistor List:\n");
     for(int i = 0; i < *count; i++) {
-        printf("ID: %d, Ohms: %.2f\n", R[i].ID, R[i].ohms);// Display the ID and ohms value of each resistor
+        printf("\nID: %d, Ohms: %g\n", R[i].ID, R[i].ohms);// Display the ID and ohms value of each resistor
     }
 }

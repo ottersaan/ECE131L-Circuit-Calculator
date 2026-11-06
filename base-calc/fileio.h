@@ -7,7 +7,7 @@
 
 void saveCircuit(Resistors *R, int count);
 void loadCircuit(Resistors **R, int *count, int *capacity);
-void saveCircData();
+void saveCircData(Resistors *R, int count, float EqRes, float current, float usrVolt);
 void clearIOBuffer();
 void failureMenu();
 void removeNL(char usrFilename[]);
