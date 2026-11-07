@@ -13,6 +13,13 @@ The program calculates current and voltage across each resistor using the user's
 
 The reason we decided on this structure was to better accommodate safe collaboration on the project. If there were only a few files, there are chances individuals may push different changes at similar places. Generally, this format was easier to coordinate across 4 people without being in direct proximity.
 
+## Contributions
+
+- Mattias: Responsible for algorithms to fill/edit/delete/display resistors, initial program flowchart.
+- Isaac: Responsible for project setup, project structure, most of `main.c`, file I/O algorithms.
+- Jayden: Responsible for circuit setup functions, general planning of project.
+- Josiah: Responsible for calculations section and enhanced menu flow.
+
 ## File I/O Convention
 
 User-imported files must follow this standard convention:
