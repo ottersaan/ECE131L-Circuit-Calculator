@@ -108,5 +108,16 @@ int main() {
             break;    
             }
     }
+
+    if (Resistor != NULL) {
+        free(Resistor);//free memory allocated
+    }
+
+    if(Resistor == NULL) {
+        printf("\nMemory freed sucessfully.\n");
+    } else {
+        printf("\nMemory free failed.\n");
+    }
+
     return(0);
 }
