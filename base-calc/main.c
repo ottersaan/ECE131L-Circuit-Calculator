@@ -111,6 +111,7 @@ int main() {
 
     if (Resistor != NULL) {
         free(Resistor);//free memory allocated
+        Resistor = NULL;
     }
 
     if(Resistor == NULL) {
