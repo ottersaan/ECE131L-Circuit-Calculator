@@ -91,7 +91,7 @@ void loadCircuit(Resistors **R, int *count, int *capacity) {
 
             while ((result = fscanf(usrFileOpened, "%f", &value)) == 1 && value > 0) {
                 if(*count >= *capacity) { 
-                    int new_capacity = (*capacity==0) ? 2 : *capacity * 2; 
+                    int new_capacity = (*capacity==0) ? 100 : *capacity * 100; 
                     Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));
                     if(temp == NULL) {
                         printf("Memory allocation failed!\n");
