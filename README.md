@@ -13,6 +13,16 @@ The program calculates current and voltage across each resistor using the user's
 
 The reason we decided on this structure was to better accommodate safe collaboration on the project. If there were only a few files, there are chances individuals may push different changes at similar places. Generally, this format was easier to coordinate across 4 people without being in direct proximity.
 
+## Using the calculator
+
+Using gcc:
+
+`gcc main.c setcirc.c modify.c calculation.c fileio.c -o circuit_calculator`
+
+Using Makefile:
+
+` makefile command here`
+
 ## Contributions
 
 - Mattias: Responsible for algorithms to fill/edit/delete/display resistors, initial program flowchart.
