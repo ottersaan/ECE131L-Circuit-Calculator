@@ -7,7 +7,7 @@ void fillResistors(Resistors **R, int* count, int* capacity) {
     currentresistor = currentresistor - *count + 1; //tmp variable to retain value of count whilst keeping accurate position in circuit
     printf("\n");
     if(*count >= *capacity) { //Sees if the # of resistors is larger than the memory allocated for the array of resistors. If it is, it reallocates memory to double the size of the array.
-        int new_capacity = (*capacity==0) ? 5 : *capacity * 5; // Double the size or set to 2 if it was 0
+        int new_capacity = (*capacity==0) ? 100 : *capacity * 100; // Double the size or set to 2 if it was 0. EDIT: EXPANDED TO SUIT 100-RESISTOR EDGE CASE
         Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));//Reisizs the array of resistors to the new size.
         if(temp == NULL) {
             printf("Memory allocation failed!\n");
