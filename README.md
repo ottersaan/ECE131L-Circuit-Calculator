@@ -15,20 +15,22 @@ The reason we decided on this structure was to better accommodate safe collabora
 
 ## Using the calculator
 
-Using gcc:
+Compiling via `gcc`:
 
 `gcc main.c setcirc.c modify.c calculation.c fileio.c -o circuit_calculator`
+`./circuit_calculator`
 
-Using Makefile:
+Compiling via `make`:
 
-` makefile command here`
+`make ./circuit_calculator`
+`./circuit_calculator`
 
 ## Contributions
 
-- Mattias: Responsible for algorithms to fill/edit/delete/display resistors, initial program flowchart.
-- Isaac: Responsible for project setup, project structure, most of `main.c`, file I/O algorithms.
-- Jayden: Responsible for circuit setup functions, general planning of project.
-- Josiah: Responsible for calculations section and enhanced menu flow.
+- Mattias: Responsible for algorithms to fill/edit/delete/display resistors and initial program flowchart.
+- Isaac: Responsible for project setup, project structure, most of `main.c` and file I/O algorithms.
+- Jayden: Responsible for circuit setup functions, general planning of project, finalized flowchart and testing.
+- Josiah: Responsible for calculations section, enhanced menu flow and testing.
 
 ## File I/O Convention
 
