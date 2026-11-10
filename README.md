@@ -25,6 +25,61 @@ Compiling via `make`:
 `make ./circuit_calculator`
 `./circuit_calculator`
 
+Usage Example:
+```
+Welcome to Group 12's Circuit Calculator!
+Would you like to:
+1. Create New Circuit
+2. Load Existing Circuit
+1
+Enter # of Resistors between 1 and 100: 3
+Enter Source Voltage: 5
+Enter Circuit type.
+1. Series
+2. Parallel
+1
+
+Resistor #1: Enter resistor value in ohms: 3
+Resistor #2: Enter resistor value in ohms: 4
+Resistor #3: Enter resistor value in ohms: 5
+
+Data Entered Sucessfully.
+Your Cicuit: 
+ID: 1, Ohms: 3
+
+ID: 2, Ohms: 4
+
+ID: 3, Ohms: 5
+
+Would you like to:
+1. Calculate Circuit Data
+2. Edit your circuit
+3. Delete resistors
+2
+
+Enter the ID of the resistor you want to edit (1 to 3): 3
+Enter new resistor value in ohms: 3
+
+Your new circuit: 
+ID: 1, Ohms: 3
+
+ID: 2, Ohms: 4
+
+ID: 3, Ohms: 3
+
+Would you like to:
+1. Calculate/Edit Again
+2. Export Data/Exit
+2
+Would you like to:
+1. Save Resistance Values and Data Summary
+2. Quit
+2
+
+Thank you for using our circuit calculator. Have a good day :)
+Memory freed sucessfully.
+```
+
 ## Contributions
 
 - Mattias: Responsible for algorithms to fill/edit/delete/display resistors and initial program flowchart.
