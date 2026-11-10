@@ -18,13 +18,13 @@ The reason we decided on this structure was to better accommodate safe collabora
 
 Compiling via `gcc`:
 
-`gcc main.c setcirc.c modify.c calculation.c fileio.c -o circuit_calculator`
-`./circuit_calculator`
+1. `gcc main.c setcirc.c modify.c calculation.c fileio.c -o circuit_calculator`
+2. `./circuit_calculator`
 
 Compiling via `make`:
 
-`make ./circuit_calculator`
-`./circuit_calculator`
+1. `make ./circuit_calculator`
+2. `./circuit_calculator`
 
 Usage Example:
 ```
