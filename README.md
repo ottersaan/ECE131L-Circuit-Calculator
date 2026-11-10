@@ -5,6 +5,7 @@
 This program allows users to skip the repetitive calculations involved with very basic parallel and series circuits.
 The program allows users to create circuits within the project, or import circuit values from a `.txt` file (format details below).
 The program calculates current and voltage across each resistor using the user's specified source voltage and resistance values.
+See `technicalReport.txt` for technical details behind project.
 
 ## Project Structure
 
