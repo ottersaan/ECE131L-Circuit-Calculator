@@ -83,10 +83,10 @@ Memory freed sucessfully.
 
 ## Contributions
 
-- Mattias: Responsible for algorithms to fill/edit/delete/display resistors and initial program flowchart.
-- Isaac: Responsible for project setup, project structure, most of `main.c` and file I/O algorithms.
-- Jayden: Responsible for circuit setup functions, general planning of project, finalized flowchart and testing.
-- Josiah: Responsible for calculations section, enhanced menu flow and testing.
+- Mattias Trujillo: Responsible for algorithms to fill/edit/delete/display resistors and initial program flowchart.
+- Isaac Ottesen: Responsible for project setup, project structure, most of `main.c` and file I/O algorithms.
+- Jayden Dejongh: Responsible for circuit setup functions, general planning of project, finalized flowchart and testing.
+- Josiah Chaudhuri: Responsible for calculations section, enhanced menu flow and testing.
 
 ## File I/O Convention
 
@@ -119,3 +119,21 @@ User-imported files must follow this standard convention:
 3.34
 4.5
 ```
+## Error Handling
+
+1. Rejects user input outside of dedicated bounds for that menu.
+2. Rejects 0 resistor circuit.
+3. Rejects deletion of resistor in single resistor circuits.
+4. Rejects negative or 0 resistor values
+
+These errors will reprompt user if input is not within spec.
+
+## File I/O Specific Error Handling
+
+1. Rejects files not in directory
+2. Rejects files when user inputs file suffix. (ex. mycirc.txt when prompted for filename for import)
+3. Rejects files containing nothing.
+4. Rejects files containing negative or zero resistances
+5. Rejects files containing gibberish and otherwise out of format.
+
+These errors will prompt user to retry or quit.
