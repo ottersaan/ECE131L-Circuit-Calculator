@@ -1,0 +1,65 @@
+Electrical Circuit Calculator and Editing Program Report
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+1. Overview of project:
+    This project aimed to create a program that is capable of creating circuits based on user input for the number of resistors and their resistance values. Our group
+    started off by understanding circuits and how they work, then we followed by understanding the formulas used to calculate information regarding circuits. Our 
+    program is entirely based off of Ohm's law: V=I*R, which we rearranged to calculate different values for our circuits. We combined a numerous amount of concepts
+    from the C programming language. We used; user defined functions, dynamic memory, pass by reference, pointer manipulation, loops, switch cases, input verification,
+    file input and output, and much more. 
+    =====================================================================================================================================================================
+2. Design:
+    setcirc.c<Inside of which created functions to gather the size of our circuit, the circuit type, and the voltage supply of the circuit. In order to determine the 
+    size of our circuit we created a function which returns an integer for the number of resistors. Inside the function, we used a do while loop that contained a print 
+    and scan in order to tell the user what information is needed, then we read the user input and make sure it is within our range of 1-100 resistors. Followed by our 
+    circuit size we needed the circuit type, in order to achieve this, we created a function that returns a bool in order to determine the type of circuit, this is 
+    important because it decides the type of calculations we will need to do. Inside of our circuit type function, we used a do while loop to validate that the user 
+    input is within the range of 1-2, which was followed by an if statement to determine whether to return true or false. Based on the return value we can tell if we 
+    need to do the parallel versus series calculations. Finally, within the setcirc.c file, we created a function to read the user's voltage supply. We approached this 
+    by returning the voltage value and using a do-while loop to make sure the input is greater than 0.000001V>
+    
+    struct Resistor<After finding all this, we still needed the values of the resistors. To do this, we created a typedef struct called Resistors. This stored the value 
+    of resistance, ID of the resistor, voltage drop at the resistor, and current at the resistor> 
+    
+    modify.c<Once we had the struct created we were able to read the resistance of the resistor and store it in the struct. In order to complete this task we created our 
+    functions that fill the resistor values, edit current resistor values, delete current resistors, and display the current resistors ID's and values. First, we started 
+    by filling the resistors. We used a double pointer parameter alongside pointers to capacity and count. This allows us to dynamically allocate memory using realloc as
+    new resistors are added without overriding previous resistors. Then a for loop fills each resistor's resistance values and assigns its ID based on the loop iteration
+    After filling arrays, we needed a way to edit existing resistors. In order to complete this we created a function that expects a pointer so we could directly pass 
+    the struct Resistor alongside count from main so we can directly update and view the most recent values. We then prompt the user for the desired ID and new 
+    resistance value. then accesses the zero index element and updates the ohms field directly with dot operation. If we can add resistors, we need to also be able to 
+    delete them. We used a pointer parameter for our resistor struct and a pointer parameter for our count. We then created 2 for loops, one is used to make sure that 
+    the elements are all shifted down one index by using element indexing. Afterwards we decrement the count value in main to represent a loss of resistors. Which means, 
+    we now have to shift all of our ID's down by 1 in order to match their positions within the array. We do this by using indexing and dot operation to access the ID 
+    field and assign its new value. Finally, we needed to be able to list the resistors ID and their values so we created a function to display the resistors. We did 
+    this by passing the resistor struct to a pointer parameter in addition with the address of count. Then we created a for loop that iterates from the arrays first 
+    element in our array to the amount of resistors in our circuit. Then we print the stats by accessing the fields of each iteration with dot operations and array 
+    indexes>
+
+    calculation.c<Once the circuit parameters and resistor values are collected, we can perform the circuit analysis. We built functions to compute equivalent resistance
+    ,total current, current at a resistor, and voltage drop at a resistor. For a series circuit equivalent resistance is calculated by summing all the resistor values. 
+    Since current is the same throughout a series circuit the individual voltage drop is calculated using (I_tot)/(R_n). For a parallel circuit equivalent resistance is 
+    calculated using the sum of all the reciprocal values of the resistance. In a parallel circuit all voltage is uniform so we can calculate current at a specific 
+    resistor by doing (V_supply)/(R_n). All the calculated values are stored back in their respective fields within our resistor struct.>
+
+    fileio.c<To create more persistence and flow between each program run, we created fileio.c in order to handle loading and saving circuit configurations from external
+    text files. Saving data uses the saveCircuit function which prompts the user to enter a file name and opens a text file in write mode. Then it loops through the 
+    Resistor array up to the count then outputs the resistance values one per line. We use loadCircuit to open files in read mode if a file becomes missing or corrupted, 
+    failureMenu gives the user the option to retry or exit. When there is a valid file we read the values line by line and dynamically expands the memory using realloc. 
+    Then assigns the ohms field and ID sequentially. We want to be able to see the data of our saved circuits so we have saveCircData that exports a user specified file 
+    in write mode which outputs a summary of values. This includes voltage, total current, and equivalent resistance. Afterwards we show the resistors ID and its 
+    corresponding resistance value, voltage drop, and branch current.>
+========================================================================================================================================================================================
+
+3. Lessons Learned & Testing:
+    Throughout the project, we faced many issues with using multiple C files and implementing double pointers to properly reallocate memory for an expanding array. 
+    We learned that at first implementing multiple C files within a project can be very difficult to understand as it takes multiple C programming techniques such as 
+    input validation and dynamic memory. The benefit however, is that it is very helpful to create manageable code and shorter programs. In addition it allowed our team 
+    to divide and conquer easier as each person was able to work on a single C file and implement their code into our helper functions. As a result, workflow became a 
+    lot more persistent. When we were figuring out the algorithm for our code we struggled with how to properly add resistors and fill their values using dynamic memory. 
+    Then we broke it down logically and determined that using a double pointer would be the best way as it allows for efficient storage manipulation and management. Our
+    biggest lesson learned was that if you run into an issue with coding. The first step should be to look at the processes and determine if your algorithm fulfills all 
+    required parts. If it does, the next thing is to make sure that your code follows what your algorithm is stating. We realized that often time our code was not 
+    following the algorithms requirement.
+
+
