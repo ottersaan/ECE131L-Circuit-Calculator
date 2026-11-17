@@ -5,7 +5,6 @@
 void fillResistors(Resistors **R, int* count, int* capacity) {
     int currentresistor = *count;
     currentresistor = currentresistor - *count + 1; //tmp variable to retain value of count whilst keeping accurate position in circuit
-    printf("\n");
     if(*count >= *capacity) { //Sees if the # of resistors is larger than the memory allocated for the array of resistors. If it is, it reallocates memory to double the size of the array.
         int new_capacity = (*capacity==0) ? 100 : *capacity * 100; // Double the size or set to 2 if it was 0. EDIT: EXPANDED TO SUIT 100-RESISTOR EDGE CASE
         Resistors *temp = realloc(*R, new_capacity * sizeof(Resistors));//Reisizs the array of resistors to the new size.
@@ -69,21 +68,38 @@ void deleteResistors(Resistors *R, int* count) {
         printf("Invalid ID. Please enter a valid ID.\n");
         return;
     }
-    for(int i = deleteID - 1; i < *count - 1; i++) {//Traverse the array and shift each element down to overwrite the deleted resistor
-        R[i] = R[i + 1];//Updates the resistor at the current index to become the resistore at the next index
-    }
 
-    *count = *count - 1; // Decrease the count of resistors in main
+    int usrIn;
 
-    for(int i = 0; i < *count; i++) {//Reassigns the ID of each resistor to match its new position
-        R[i].ID = i + 1;//Updates the ID of the resistor at the current index to its new position
+    do {
+    printf("\nARE YOU SURE YOU WANT TO DELETE?\n1. Yes 2. No\n>");
+    scanf("%d", &usrIn);
+    } while (usrIn < 1 || usrIn > 2);
+
+    switch (usrIn) {
+        case 1:
+        for(int i = deleteID - 1; i < *count - 1; i++) {//Traverse the array and shift each element down to overwrite the deleted resistor
+            R[i] = R[i + 1];//Updates the resistor at the current index to become the resistore at the next index
+        }
+
+        *count = *count - 1; // Decrease the count of resistors in main
+
+        for(int i = 0; i < *count; i++) {//Reassigns the ID of each resistor to match its new position
+            R[i].ID = i + 1;//Updates the ID of the resistor at the current index to its new position
+        }
+        printf("Resistor #%d was deleted successfully.\n", deleteID);//Informs the user that the resistor was deleted successfully
+        break;
+
+        case 2:
+        printf("\nDeletion Canceled.");
+        break;
     }
-    printf("Resistor #%d was deleted successfully.\n", deleteID);//Informs the user that the resistor was deleted successfully
 }
 
 void displayResistors(Resistors *R, int *count) {
     // Implementation for displaying resistors
     for(int i = 0; i < *count; i++) {
-        printf("\nID: %d, Ohms: %g\n", R[i].ID, R[i].ohms);// Display the ID and ohms value of each resistor
+        printf("\nID: %d, Ohms: %g", R[i].ID, R[i].ohms);// Display the ID and ohms value of each resistor
     }
+    printf("\n");
 }
