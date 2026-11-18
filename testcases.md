@@ -1,28 +1,39 @@
-Test case 1: (describe test)
+## Test case 1: (describe test)
 
 ```
 (paste terminal output here with your input. See readme for example)
 ```
 
-Test case 2:
+## Test case 2:
 
 ```
 
 ```
 
-Test case 3:
+## Test case 3:
 
 ```
 
 ```
 
-Test case 4: Including .txt extension in file load section.
+## Test case 4: Loading properly formatted file but file does not exist or is in current directory, or user input .txt extension.
 
 ```
+Welcome to Group 12's Circuit Calculator!
+Would you like to:
+1. Create New Circuit
+2. Load Existing Circuit
+2
+Enter file to import. Do not include .txt extension.
+demo1.txt
 
+Attempting to open file...
+File does not exist or is not in current directory.
+1. Retry
+2. Quit
 ```
 
-Test case 5: Loading properly formatted file. (demo1.txt)
+## Test case 5: Loading properly formatted file. (demo1.txt)
 
 ```
 Welcome to Group 12's Circuit Calculator!
@@ -53,7 +64,7 @@ Would you like to:
 3. Delete resistors
 ```
 
-Test case 6: Loading improperly formatted file. Negative Resistance Values. (demo2.txt)
+## Test case 6: Loading improperly formatted file. Negative Resistance Values. (demo2.txt)
 
 ```
 Welcome to Group 12's Circuit Calculator!
@@ -71,7 +82,7 @@ File contains negative or zero resistances on line 2
 2. Quit
 ```
 
-Test case 7: Loading imporperly formatted file. Blank file. (demo3.txt)
+## Test case 7: Loading imporperly formatted file. Blank file. (demo3.txt)
 
 ```
 Welcome to Group 12's Circuit Calculator!
@@ -89,7 +100,7 @@ File empty.
 2. Quit
 ```
 
-Test case 8: Loading imporperly formatted file. Contains gibberish. (demo4.txt)
+## Test case 8: Loading imporperly formatted file. Contains gibberish. (demo4.txt)
 
 ```
 Welcome to Group 12's Circuit Calculator!
@@ -112,23 +123,6 @@ demo4
 Attempting to open file...
 File opened sucessfully! Reading file...
 File format error on line 4. Refer to README for proper formatting guidelines.
-1. Retry
-2. Quit
-```
-
-Test case 9: Loading properly formatted file but file does not exist or is in current directory.
-
-```
-Welcome to Group 12's Circuit Calculator!
-Would you like to:
-1. Create New Circuit
-2. Load Existing Circuit
-2
-Enter file to import. Do not include .txt extension.
-demo1.txt
-
-Attempting to open file...
-File does not exist or is not in current directory.
 1. Retry
 2. Quit
 ```
