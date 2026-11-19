@@ -109,15 +109,6 @@ Would you like to:
 2. Load Existing Circuit
 2
 Enter file to import. Do not include .txt extension.
-demo3
-
-Attempting to open file...
-File opened sucessfully! Reading file...
-File empty.
-1. Retry
-2. Quit
-1
-Enter file to import. Do not include .txt extension.
 demo4 
 
 Attempting to open file...
